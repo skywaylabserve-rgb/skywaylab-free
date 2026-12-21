@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스카이웨이랩 프로그램 무료 신청</title>
+<meta name="claude:search" content="스카이웨이랩 초·중등 교육 프로그램을 무료로 신청하는 페이지입니다. 온라인과 오프라인 프로그램 카드를 눌러 상세 내용과 정가를 확인하고, 무료 신청하기를 눌러 보호자와 아이 정보, 희망 일정, 신청 경로를 입력합니다. 남색과 흰색 바탕에 산호색 버튼을 쓴 모바일 중심의 신청 폼입니다.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1230);--ink:light-dark(#14193a,#eef2ff);--mute:light-dark(#5b6283,#a9b2d6);--navy:#152048;--ice:light-dark(#eef3ff,#141d45);--line:light-dark(#dfe5f3,#2a3463);--card:light-dark(#fff,#111a3f);--acc:#ff5a4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.in{max-width:1120px;margin:0 auto;padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:22px 0 30px}
+header .top{display:flex;align-items:center;gap:10px;font-weight:800}
+header .top img{height:44px;width:auto;background:#fff;border-radius:12px;padding:8px 14px}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:800;margin-top:26px}
+header h1 em{font-style:normal;color:#ffb3ac}
+header p{color:#c9d5f5;margin-top:12px;max-width:560px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:#22306a;border-radius:99px;padding:6px 14px 6px 8px;font-size:14.5px;font-weight:600}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);margin-right:8px;font-size:12.5px}
+</style>
+<header><div class="in">
+<div class="top"><img src="img/logo.png" alt="Skywaylab"></div>
+<h1>스카이웨이랩 프로그램,<br><em>무료로</em> 신청하세요</h1>
+<p>보내드린 분만 볼 수 있는 무료 신청 페이지예요. 원하는 프로그램을 고르고 1분이면 신청이 끝나요. 담당자가 확인 후 일정을 안내드려요.</p>
+<ol class="steps"><li>프로그램 고르기</li><li>상세 내용 확인</li><li>무료 신청하기</li></ol>
+</div></header>
+
+<style>
+main{padding:26px 0 60px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.sec{margin-top:22px}
+.sec h2{font-size:22px;display:flex;align-items:baseline;gap:10px}
+.sec h2 small{font-size:14px;color:var(--mute);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px;margin-top:14px}
+.pc{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:0;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgb(20 25 58/.12)}
+.pc .ph{aspect-ratio:3/4;background:var(--ice);overflow:hidden;position:relative}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.ph .ph0{position:absolute;inset:0}
+.ph .ph0{font-size:22px;font-weight:800;color:#fff;background:linear-gradient(140deg,#152048,#2b56a3);width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:16px}
+.pc .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--ice)}
+.tag.off{background:var(--acc);color:#fff}
+.pc h3{font-size:17px}
+@media(max-width:480px){.grid{gap:10px}.pc .bd{padding:10px 12px 12px}.pc h3{font-size:15.5px}.pc .who{font-size:13px}.pc .q{font-size:13.5px}.pc .rec{font-size:12.5px}.pr b{font-size:15px}.ph .ph0{font-size:17px}}
+.pc .who{font-size:14.5px;color:var(--mute)}
+.pc .rec{font-size:13px;font-weight:700;color:#2b56a3}
+:root[data-theme=dark] .pc .rec{color:#9fc0ff}
+.pc .q{font-size:14.5px;font-weight:700;line-height:1.4}
+.pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.pr s{color:var(--mute);font-size:14.5px}
+.lock{position:absolute;inset:0;background:rgb(12 16 40/.55);display:grid;place-items:center;align-content:center;gap:6px;color:#fff;font-weight:800;font-size:15px}
+.lock svg{width:34px;height:34px}
+.pc.locked img{filter:grayscale(.6)}
+.pc.locked .bd{opacity:.65}
+.pr b{font-size:17px;font-weight:800}
+</style>
+<main class="in">
+<div class="tabs" role="group" aria-label="프로그램 종류">
+<button id="t-all" data-f="all" aria-pressed="true">전체</button>
+<button id="t-on" data-f="온라인" aria-pressed="false">온라인</button>
+<button id="t-off" data-f="오프라인" aria-pressed="false">오프라인</button>
+</div>
+<div id="list"></div>
+</main>
+
+<style>
+.ask{background:var(--navy);color:#fff;padding:36px 0}
+.ask h2{font-size:clamp(22px,3.4vw,30px)}
+.ask .lead{color:#c3cff2;margin-top:8px}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}
+.ag a{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:16px;background:#1f2c62;color:#fff;text-decoration:none;min-height:44px}
+.ag a b{font-size:18px}
+.ag a span{font-size:14px;color:#b9c6ec}
+.ag a.kakao{background:#fee500;color:#191919}.ag a.kakao span{color:#4a4a3a}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #3a4a8a;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+footer{text-align:center;font-size:13.5px;color:var(--mute);padding:20px 16px 36px}
+</style>
+<section class="ask" id="ask"><div class="in">
+<h2>궁금한 점은 바로 문의하세요</h2>
+<p class="lead">신청 전에 일정이나 수업 내용이 궁금하시면 편하게 연락 주세요.</p>
+<div class="ag">
+<a href="tel:01098797858"><span>담당자 전화 · 평일 10시–19시</span><b>010-9879-7858</b></a>
+<a class="kakao" href="https://pf.kakao.com/_FxoxfCn"><span>카카오톡 채널</span><b>카톡으로 문의하기</b></a>
+</div>
+<div class="links">
+<a href="https://www.skywaylab.co.kr/">스카이웨이랩 공식 홈페이지 →</a>
+<a href="https://www.firfin.family/education">퍼핀 교육 홈페이지 →</a>
+</div>
+</div></section>
+<footer>© Skywaylab</footer>
+
+<style>
+dialog{border:0;padding:0;width:min(760px,100%);max-height:min(92vh,100%);border-radius:22px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(10 14 35/.6)}
+@media(max-width:600px){dialog{margin:auto 0 0;max-height:94vh;border-radius:22px 22px 0 0;max-width:100%}}
+.dh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.dh b{flex:1;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--ice);cursor:pointer;font-size:20px;line-height:1}
+.ib[hidden]{display:none}
+.db{padding:18px 18px 8px}
+.hero{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:18px;align-items:start}
+.hero img{width:100%;border-radius:14px;display:block}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero img{max-height:360px;object-fit:cover;object-position:50% 0}}
+.hero h2{font-size:26px;margin:8px 0 8px}
+.hero .hook{color:var(--mute)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0 0}
+dt{color:var(--mute);font-weight:600}dd{margin:0}
+.pbox{margin-top:14px;background:var(--ice);border-radius:14px;padding:12px 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pbox b{font-size:22px;font-weight:800}
+.dt{display:grid;gap:16px;margin-top:22px}
+.dt h4{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.dt ul,.dt ol{margin:0;padding-left:1.2em;display:grid;gap:5px}
+.dt p+ul,.dt p+p{margin-top:6px}
+.foot{position:sticky;bottom:0;padding:12px 18px 16px;background:linear-gradient(transparent,var(--bg) 30%)}
+.fr{display:flex;gap:8px}.fr .cta{flex:1.3}
+.buy{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:0 8px;border:1.5px solid var(--navy);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:700;text-decoration:none;font-size:15.5px}
+.buy[hidden]{display:none}
+:root[data-theme=dark] .buy{border-color:#9fc0ff}
+.cta{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.cta:disabled{opacity:.6;cursor:wait}
+#go:disabled{background:#8a90a8;opacity:1;cursor:not-allowed}
+</style>
+<style>
+form{display:grid;gap:16px}
+.fh{background:var(--ice);border-radius:14px;padding:12px 14px;font-size:15px}
+.fh b{display:block;font-size:17px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+legend{font-weight:800;font-size:17px;margin-bottom:10px}
+label{display:block;font-weight:600;font-size:15px}
+label>input,label>select,label>textarea{display:block;margin-top:6px}label>.hint{display:block;margin-top:4px}
+label i{font-style:normal;color:var(--acc)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+input,select,textarea{font-size:16px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);width:100%;font-weight:400}
+textarea{min-height:84px;resize:vertical}
+.hint{font-size:13.5px;color:var(--mute);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);cursor:pointer;font-weight:600}
+.chips input{width:18px;height:18px;min-height:0;accent-color:var(--acc);margin:0}
+.chips label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.agree{font-size:13.5px;color:var(--mute);background:var(--ice);border-radius:12px;padding:12px 14px}
+.agree ul{margin:6px 0 0;padding-left:1.1em}
+.ck{display:flex;align-items:center;gap:10px;font-weight:700}
+.ck input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.err{color:var(--acc);font-weight:700;font-size:14.5px;min-height:1em}
+.done{text-align:center;padding:30px 10px 10px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:32px;margin:0 auto 14px}
+.done h2{font-size:26px}
+.done p{color:var(--mute);margin-top:10px}
+.done .sum{margin:18px auto 0;max-width:420px;text-align:left;background:var(--ice);border-radius:14px;padding:14px 16px}
+.note{font-size:13.5px;color:var(--acc);margin-top:10px}
+</style>
+<dialog id="dlg" aria-labelledby="dtitle">
+<div class="dh"><button class="ib" id="back" type="button" aria-label="뒤로" hidden>←</button><b id="dtitle"></b><button class="ib" id="close" type="button" aria-label="닫기">×</button></div>
+
+<div id="v-detail">
+<div class="db" id="detail"></div>
+<div class="foot fr"><a class="buy" id="buy" target="_blank" rel="noopener" hidden>상세 · 후기 보기 ↗</a><button class="cta" id="go" type="button">무료 신청하기</button></div>
+</div>
+
+<div id="v-form" hidden>
+<div class="db">
+<form id="f" novalidate>
+<div class="fh" id="fh"></div>
+<fieldset><legend>보호자 정보</legend>
+<div class="row">
+<label>보호자 이름 <i>*</i><input id="g_name" name="g_name" autocomplete="name" required></label>
+<label>보호자 전화번호 <i>*</i><input id="g_phone" name="g_phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>
+</div>
+</fieldset>
+<fieldset><legend>아이 정보</legend>
+<div class="row">
+<label>아이 이름 <i>*</i><input id="c_name" name="c_name" required></label>
+<label>아이 학년 <i>*</i><select id="c_grade" name="c_grade" required><option value="">선택해 주세요</option></select></label>
+</div>
+</fieldset>
+<fieldset><legend>신청 내용</legend>
+<label>희망 날짜 <i>*</i><input id="when" name="when" type="date" required><span class="hint" id="whenHint"></span></label>
+<div id="slotWrap"><div style="font-weight:600;font-size:15px;margin-bottom:6px">희망 회차 <i style="font-style:normal;color:var(--acc)">*</i></div><div class="chips" id="slots"></div></div>
+<div><div style="font-weight:600;font-size:15px;margin-bottom:6px">무료 신청 경로 <i style="font-style:normal;color:var(--acc)">*</i></div>
+<div class="chips" id="routes"></div></div>
+<label>추천인 이름 · 이벤트명 등<input id="route_note" name="route_note" placeholder="예: 김OO 님 추천 / 후기 이벤트 당첨"></label>
+<label>남기실 말씀 <span class="hint">(선택)</span><textarea id="memo" name="memo" placeholder="아이 성향이나 궁금한 점을 적어 주세요"></textarea></label>
+</fieldset>
+<div class="agree"><b>개인정보 수집·이용 안내</b>
+<ul><li>수집 항목: 보호자 이름·전화번호, 아이 이름·학년</li><li>이용 목적: 무료 신청 확인, 일정 및 수업 안내</li><li>보유 기간: 수집일로부터 1년 후 파기</li></ul>
+<p style="margin-top:6px">동의하지 않으실 수 있으나, 이 경우 신청이 어려워요.</p></div>
+<label class="ck"><input type="checkbox" id="agree" name="agree" required>개인정보 수집·이용에 동의합니다 <i style="font-style:normal;color:var(--acc)">*</i></label>
+<p class="err" id="err" role="alert"></p>
+</form>
+</div>
+<div class="foot"><button class="cta" id="send" type="submit" form="f">무료 신청 완료하기</button></div>
+</div>
+
+<div id="v-done" hidden>
+<div class="db done">
+<div class="ok">✓</div>
+<h2>무료 신청이 접수되었어요</h2>
+<p>담당자가 확인 후 입력하신 번호로<br>일정과 수업 안내를 보내드릴게요.</p>
+<div class="sum" id="sum"></div>
+<p class="hint" style="margin-top:14px">문의: 010-9879-7858 (평일 10시–19시) · <a href="https://pf.kakao.com/_FxoxfCn" style="color:inherit">카카오톡 채널</a></p>
+<p class="note" id="prevNote" hidden>미리보기 화면이라 실제로 접수되지는 않았어요. 실제 신청은 배포된 링크에서만 들어와요.</p>
+</div>
+<div class="foot"><button class="cta" id="more" type="button">다른 프로그램 보기</button></div>
+</div>
+</dialog>
+
+<script>
+{
+/* 구글 시트 연결: Apps Script 웹 앱 주소를 넣으면 신청이 시트로 저장됩니다 */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbx87fJkt2hqFacW3flQXSFU7THY8nUBYnUlsEYPoxTlNvV9mqlal0bKmSyUBh0CHIZUjw/exec";
+
+const P = [
+{k:"hanneung",img:1,pos:"50% 40%",n:"한능검 레벨업 챌린지",m:"온라인",who:"초등",how:"온라인 · 명문대 사탐·한국사 1등급 멘토",when:"추후 안내",price:"299,000원",hook:"한국사 실력과 함께 아이의 공부력까지 잡습니다. 명문대 사탐·한국사 1등급 멘토와 함께 독해력, 사고력, 연결력, 문제해결력, 시험 완주력까지 키우는 초등 한국사 마스터 클래스예요."},
+{k:"sky",img:1,n:"SKY 공부법 랜선 캠프",m:"온라인",who:"초3–중3",how:"줌 · 하루 4교시 + 2주 실천",when:"2027.1.16–2.21 토·일 13:00 중 하루 (2.6·7 휴강)",price:"초등 120,000원 · 중등 130,000원",
+hook:"“해설을 보면 아는데 또 틀려요.” 어떤 공부법이 맞는지 직접 써보고 확인합니다.",
+way:`<p>줌 라이브 5–10명 · 하루 4교시 + 2주 실천. 초등반은 16:10, 중등반은 16:50에 마칩니다.</p>`,
+flow:`<ol><li><b>사전 진단</b> 캠프 3–5일 전, 약 15분간 공부 습관과 과목별 공부법을 확인하고 학년·유형에 맞춰 반을 배정합니다.</li><li><b>캠프 당일</b> SKY 멘토와 국어 핵심 문장 찾기, 영어 단어 암기 주기 정하기, 수학 개념과 오답 점검, 암기과목 필기 정리를 실습합니다.</li><li><b>이후 2주</b> 배운 방법을 자기 교재에 적용하고, 플랫폼에 남긴 기록에 멘토가 코멘트를 답니다.</li><li><b>마무리</b> 연구소가 진단·관찰·실천 기록을 함께 살펴봅니다.</li></ol>`,
+gift:`<ul><li>2주간 멘토 코멘트</li><li>연구소 검수 보고서: 개인 학습법과 가정에서 이어갈 방법 안내</li></ul>`},
+{k:"online",img:1,n:"온라인 자기주도 6주 챌린지",m:"온라인",who:"초3–중3",how:"줌 + 자체 플랫폼 · 6주",when:"2027.1.16(토) 또는 17(일) 개강 · 10:00 또는 19:00",price:"200,000원",
+hook:"공부하라고 말하기 전에, 아이가 정한 시간에 책을 펴는 연습을 합니다.",
+way:`<p>줌 라이브 2주 + 28일 실천 챌린지 · 명문대 멘토 1명당 15명</p><ul><li><b>초3–4</b> 하루 목표 3개와 시작 시각</li><li><b>초5–6</b> 주간 계획과 하루 계획</li><li><b>중1–3</b> 학교·학원 과제와 시험을 반영한 주간 계획</li></ul>`,
+flow:`<ol><li><b>1–2주 · 줌 라이브</b> 공부 이유와 목표를 정하고, 학원·숙제·자습이 담긴 계획표를 씁니다. 회차당 50분 × 2교시와 10분 학부모 세미나</li><li><b>3–6주 · 28일 실천</b> 계획표를 매일 올리고 시작 시간과 실천 여부를 기록해 새 학기 루틴표를 완성합니다. 매일 한 줄 코멘트, 주간 상세 피드백, 5명씩 10분 줌 체크인 4회</li></ol>`,
+gift:`<ul><li>학년별 스케줄러 PDF와 공부타이머 영상</li><li>자체 플랫폼에서 아이의 제출물과 멘토 코멘트 확인</li><li>출발점 리포트, 주간 요약 카드 4회</li><li>스카이웨이랩 공부법 연구소의 최종 분석 보고서</li></ul>`},
+{k:"english",img:1,n:"4주 영어 말하기 챌린지",m:"온라인",who:"초1–6",how:"온라인 주 1회 · 4주",when:"개강 주차는 신청 후 안내",price:"180,000원",
+hook:"“I like soccer.” 다음에 내 이야기를 한 문장 더 붙이는 4주입니다.",
+way:`<p>온라인 주 1회 · 멘토 1명당 5–6명 · 공터영어와 스카이웨이랩 공동 기획</p><ul><li><b>초1–3 · 회당 60분</b> 그림 한 장을 보며 좋아하는 것과 이유를 3–5문장으로 소개합니다.</li><li><b>초4–6 · 회당 90분</b> 책이나 경험을 주제로 슬라이드 1–3장을 만들어 약 1분간 발표하고 영어 질문에 답합니다.</li></ul>`,
+flow:`<ol><li><b>내 이야기 찾기</b> 30초 자기소개 후 주제와 이유, 예시를 골라 대본을 씁니다.</li><li><b>목소리 다듬기</b> 멘토와 녹음을 듣고 쉬어 읽을 곳과 강조할 단어를 표시합니다.</li><li><b>대본에서 눈 떼기</b> 그림이나 슬라이드, 키워드 카드만 보고 발표를 연습합니다.</li><li><b>질문에 답하기</b> 친구들 앞에서 발표하고 예상하지 못한 질문에도 자기 말로 답해 봅니다.</li></ol>`,
+gift:`<ul><li>주차별 결과물: 첫 녹음과 발표 개요지, 표시한 대본과 두 번째 녹음, 발표 자료와 리허설 피드백</li><li>최종 발표 영상과 개인 리포트</li></ul>`},
+{k:"perf",img:1,n:"수행평가 레벨업 챌린지",m:"온라인",who:"초3–중2",how:"줌 · 6주",when:"2027.1.16·17·23·24 개강 · 10:00 또는 19:00",price:"180,000원",
+hook:"주제와 스토리부터 PPT·캔바 제작, AI 활용, 발표까지. 6주 동안 수행평가 한 편을 직접 완성합니다.",
+way:`<p>줌 라이브 주 1회 90분 × 6주 · 수료 후 1:5 발표 멘토링 1회</p>`,
+flow:`<ol><li><b>PPT와 캔바</b> 발표 흐름을 짠 뒤 PPT로 핵심을 보여주고, 캔바로 포스터나 인포그래픽을 만듭니다.</li><li><b>AI 활용</b> 주제 탐색·자료 조사·발표 연습에 AI를 쓰고, 원자료와 출처를 직접 확인하며 어디에 썼는지 기록합니다.</li><li><b>매주 과제와 멘토 피드백</b> 과제를 한 편의 결과물로 이어갑니다.</li><li><b>최종 제출</b> 3분 발표 영상과 최종 결과물을 제출하고, 수료 후 5명씩 발표 피드백을 받습니다.</li></ol>`,
+gift:`<ul><li>스카이웨이랩 자체제작 수행평가 PPT·캔바 템플릿 5종</li><li>AI 활용 가이드와 기록지</li><li>교안 파일</li><li>수행평가 피드백권</li><li>레벨업 인증서와 선물 (주별 과제 스탬프 6개를 모아 완주한 학생)</li></ul>`},
+{k:"reading",img:1,n:"독서력 레벨업 챌린지",m:"온라인",who:"초3–6",how:"줌 라이브 · 4주",when:"2027.1.23부터 정규 4주",price:"160,000원",
+hook:"AI 시대, 살아남는 아이는 결국 생각하고 뱉어내는 아이입니다. 스카이웨이랩과 독서 논술 플랫폼 독도가 함께 만들었어요.",
+way:`<p>줌 라이브 주 1회, 총 4회 · 회당 90분 · 학년별 분반, 한 반 최대 8명</p><ul><li><b>초3–4 독서 탐구</b> 책이 재밌어지는 경험과 내 독서 취향 찾기. 쉬운 찬반 VS 토론을 해요.</li><li><b>초5–6 독서 토론</b> 근거를 들어 내 주장 펼치기. 장점·단점·흥미로운 점(PMI) 토론을 해요.</li></ul>`,
+flow:`<ol><li><b>수업 전</b> 독도 전자책을 읽어 와요.</li><li><b>1교시 · 읽고 이해하기</b> 책의 뒷부분을 함께 읽고, 독도 퀴즈로 제대로 이해했는지 확인해요.</li><li><b>2교시 · 생각하고 말하기</b> 활동지에 내 생각과 근거를 적어 모두 발표하고, 친구들과 토론해요.</li><li><b>글로 남기기</b> 토론에서 들은 말을 넣어 글을 완성하고, 다음 책 과제를 받아요.</li></ol>`,
+gift:`<ul><li>독도 전자책 4권과 주차별 교재</li><li>독서 진단·퀴즈 결과를 담은 학습 보고서 (개별 발송)</li><li>4주 숙제 챌린지 완주 선물</li><li>종강 후 독후감 대회 및 시상</li></ul>`},
+{k:"economy",img:1,card:["초3–6 추천","소비 vs 저축 vs 투자, 뭐가 다를까?","초등사회 교과서에 나오는 경제 개념을 쉽고 재미있게"],days:"weekend",buy:"https://smartstore.naver.com/skywaylab/products/13623637706",n:"경제 마스터 챌린지",m:"오프라인",who:"초3–6 · 저학년·고학년 분리 조편성",how:"글로벌 지식협력단지 · 1:5–6 소수 정예",when:"매주 토·일 · 오전 10:30–12:30 / 오후 13:00–15:00",slots:["오전 10:30–12:30","오후 13:00–15:00"],price:"80,000원",
+hook:"기획재정부가 세운 경제사 전시관 ‘글로벌 지식협력단지’에서 대한민국 경제가 걸어온 길을 따라가며 교과서 속 경제 원리를 배우고, 실전 모의 투자 게임으로 직접 체험해요.",
+way:`<ul><li><b>SKY 포함 8대 명문대 멘토</b> 도슨트가 아닌 대학생 언니오빠·형누나가 1:5–6 소수 정예로 아이 눈높이에 맞춰 설명해요.</li><li><b>학년별 분리 조편성</b> 3–4학년과 5–6학년을 나눠 너무 어렵거나 유치하지 않게 진행해요.</li><li><b>금융권 출신 CEO가 직접 개발</b> 카카오뱅크·토스뱅크 등 금융회사 출신 CEO가 커리큘럼과 모의 투자 게임을 기획하고 만들었어요.</li></ul><p>교과 연계: 초등사회 4-1 3단원, 6-2 2단원 · 중학사회② 3·4단원</p><p>고려대역에서 30분 간격으로 셔틀버스를 운영해요.</p>`,
+flow:`<ol><li><b>1교시 · 경제 이론 마스터 투어</b> 세민관에서 시장경제의 주인공(가계와 기업)을 만나고, 경제발전관에서 ‘한강의 기적’을 따라 희소성·기회비용, GDP, 물가, 환율을 배워요. 산업발전관에서는 가발에서 자동차·조선·철강까지, 한국 산업이 세계 1위가 된 비밀과 시장의 필요성을 알아봐요.</li><li><b>2교시 · 미래 경제 투어</b> 미래혁신관에서 반도체와 스마트폰, 미래 모빌리티, K-콘텐츠까지 혁신 기술과 글로벌 시장의 흐름을 살펴봐요.</li><li><b>2교시 · 실전 모의 투자 게임</b> 뉴스를 읽고 어느 기업에 얼마나 투자할지 친구들과 토론해 직접 정해요. 예를 들어 한 달 내내 비가 온다는 뉴스에 우산 공장과 과일 농장 중 어디에 투자할지 고르고, 결과를 확인한 뒤 멘토가 수요와 희소성 같은 교과서 속 원리로 풀어 줘요.</li></ol>`,
+gift:`<ul><li><b>경제 성향 분석 리포트</b> 멘토가 관찰한 관심사, 수업 태도, 투자 성향을 정리해 활동 사진과 함께 보내드려요.</li><li>복습용 워크북 PDF</li><li>경제 마스터 수료증</li><li>아이들 활동 사진</li></ul>`},
+{k:"analyst",img:1,card:["초3–6 추천","뉴스, 왜 봐야 할까? 재테크의 필요성","세상을 보는 눈을 키워요! 나의 생각 정리하고 말하기"],days:"analyst",buy:"https://mall.lemontree.ai/XZxwOD1xiIvVp9Ei5gXtD",n:"주니어 애널리스트 캠프",m:"오프라인",who:"초3–6",how:"단 하루 · 3교시 · 멘토 1명당 최대 7명",when:"토요일 오전 11:00–13:30 / 오후 14:00–16:30 · 일요일은 1·3째 주 오전 11:00–13:30만",slots:["토요일 오전 11:00–13:30","토요일 오후 14:00–16:30","일요일 오전 11:00–13:30 (1·3째 주만)"],price:"80,000원",
+hook:"용돈만 쓰던 아이가 저축과 투자도 고민할 줄 아는 주니어 애널리스트로. 모의 주식 투자 게임, 뉴스 스크랩, 나의 투자 의견 발표 대회까지 하루에 경험해요.",
+way:`<ul><li><b>SKY 포함 8대 명문대 멘토</b>와 멘토 1명당 최대 7명이 함께해요.</li><li><b>회차별로 다른 주제</b> 국장 1·2편, 미장 1·2편으로 뉴스와 게임 종목이 달라요. 아이가 관심 있는 기업으로 골라 참여할 수 있고, 모든 회차가 처음 참여하는 아이 기준이라 어느 회차부터 들어도 괜찮아요.</li><li><b>학부모 참관 발표</b> 수업이 끝나면 아이가 배운 내용으로 투자 의견을 발표하는 모습을 직접 지켜보실 수 있어요.</li><li><b>부모님 경제교육 클래스</b> 아이를 기다리는 동안 어린이 용돈카드 기업 퍼핀이 용돈과 자녀 경제교육 방법을 알려드려요.</li></ul>`,
+flow:`<ol><li><b>1교시 · 모의 주식 투자 게임</b> 짧은 뉴스 기사를 읽고 하이브, 카카오, 현대차 같은 실제 기업에 조별로 투자해 봐요.</li><li><b>2교시 · 뉴스 스크랩</b> 초등 경제신문에서 좋아하는 분야의 기사를 골라 요약하고, 그 종목에 투자할지 정해요. AI로 시사 이해하기, 모르는 용어 찾기, 긴 글을 구조화·도식화하는 법도 배워요.</li><li><b>3교시 · 나의 투자 의견 발표 대회</b> 학부모님을 초청해 내가 고른 기사와 종목, 투자 여부와 근거를 발표해요. 발표 후 수료증을 받고 시상식을 열어요.</li></ol>`,
+gift:`<ul><li><b>주니어 애널리스트 수료증(상장)</b></li><li><b>참가 선물</b> 필기구, 말랑이, 키링, 키캡 등 아이가 직접 골라요.</li><li><b>우수 발표자 시상</b> 1–3등에게 올리브영·로블록스·편의점 기프티콘을 드려요.</li><li>아이들 활동 사진</li></ul>`},
+{k:"mentor",img:1,card:["초4–중3 추천","서울대 캠퍼스에서 현직 서울대 선배에게 배우는","스스로 계획하고 공부하는 법"],days:"weekend",buy:"https://smartstore.naver.com/skywaylab/products/11424217977",pos:"50% 70%",n:"서울대 자기주도 멘토링",m:"오프라인",who:"초4–중3",how:"서울대 캠퍼스 · 3시간",when:"매주 토·일 10:30–13:30",slots:["10:30–13:30"],price:"130,000원",
+hook:"서울대 선배와 마주 앉아 3시간. 아이가 내일부터 지킬 공부 계획표를 직접 만들어서 돌아가요.",
+way:`<p>서울대 캠퍼스 안 실내 공간에서 멘토 1명이 아이 3–4명만 맡아 자기주도 공부 스킬 멘토링을 진행합니다. 서울대 총학생회장 출신 교육 전문가와 서울대 생명과학 수석 졸업 뇌과학 박사가 같이 짠 커리큘럼입니다.</p><ul><li><b>초등 (초4–6)</b> 공부가 재밌어지는 하루 루틴 만들기</li><li><b>중등 (중1–3)</b> 서울대 선배가 옆에 붙어서 하는 실전 학습 코칭</li></ul>`,
+flow:`<ol><li><b>25분 · 마음 열기</b> 멘토와 친해지며 ‘왜 공부해야 하지?’에 스스로 답해 봅니다.</li><li><b>35분 · 내 시간 점검</b> 스마트폰 쓰는 시간, 흘려보내는 시간을 같이 짚어 봐요.</li><li><b>50분 · 과목별 공부법</b> 국영수 공부 요령, 문제 풀이 루틴과 수행평가 챙기는 법을 배워요.</li><li><b>60분 · 계획표 완성</b> 새 학기 목표를 정하고 자기주도 스케줄표를 써요. 한 명씩 15분 정도 1:1로 봐 줘요.</li><li><b>10분 · 마무리</b> 소감을 쓰고, 멘토가 응원 한 줄을 남겨 줘요.</li></ol>`,
+gift:`<ul><li><b>맞춤형 피드백 리포트</b> 멘토링 후 2주 안에 문자로 보내드려요.</li><li>자기주도 멘토링 워크북</li><li>인쇄용 공부 스케줄러 PDF</li><li>현장 사진</li></ul>`},
+{k:"aimath",img:1,n:"AI 수학 캠프",m:"오프라인",who:"초등 · 저학년·고학년 분반",how:"교구 활동 · 1회 3시간",when:"2027년 1월 하순부터 주말 · 회차는 신청 후 안내",price:"80,000원",
+hook:"“답은 알아요.” 교구를 직접 움직여 보고, 왜 그 답이 나오는지 그림과 말로 설명해요. 직접 만들고 친구와 이야기하며 수학의 원리를 발견하는 초등 사고력 수학 클래스예요.",
+way:`<p>초등학생 · 저학년·고학년 분반 · 오프라인 원데이 1회 3시간</p>`,
+flow:`<ol><li><b>교구로 원리 찾기</b> 묶음과 배열을 만들고 수를 나누는 기준을 바꿔 보며 곱셈과 나눗셈이 성립하는 이유를 확인합니다.</li><li><b>학년별 소그룹 활동</b> 학년에 맞는 미션을 풀고, 같은 문제를 다르게 푸는 방법을 친구들과 비교합니다.</li><li><b>직접 설명하기</b> 찾은 규칙을 그림이나 식으로 정리하고 멘토와 친구들에게 풀이를 설명합니다.</li></ol>`}
+];
+const OPEN=["analyst","economy","mentor"];
+const isLocked=p=>!OPEN.includes(p.k);
+const LOCK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const WD="일월화수목금토";
+const pd=v=>{const [y,m,d]=v.split("-").map(Number);return new Date(y,m-1,d)};
+function dayOk(p,v){
+  if(!v) return "";
+  const d=pd(v),w=d.getDay(),nth=Math.ceil(d.getDate()/7);
+  if(d<pd(ymd(new Date()))) return "오늘 이후 날짜를 골라 주세요.";
+  if(p.days==="weekend"&&w!==0&&w!==6) return "토요일이나 일요일을 골라 주세요.";
+  if(p.days==="analyst"){ if(w===6) return ""; if(w===0&&(nth===1||nth===3)) return ""; return w===0?"일요일은 첫째·셋째 주만 운영해요.":"토요일이나 첫째·셋째 주 일요일을 골라 주세요."; }
+  return "";
+}
+function drawSlots(){
+  const v=$("when").value, d=v?pd(v):null;
+  let sl=cur.slots||[];
+  if(d&&sl.some(x=>/^[토일]요일/.test(x))) sl=sl.filter(x=>x.startsWith(WD[d.getDay()]+"요일"));
+  $("slotWrap").hidden=!(cur.slots||[]).length;
+  $("slots").innerHTML=sl.map((x,i)=>`<label><input type="radio" name="slot" id="slot${i}" value="${x}"${sl.length===1?" checked":""}>${x}</label>`).join("");
+  const bad=dayOk(cur,v); $("err").textContent=bad;
+}
+const GRADES=["7세","초1","초2","초3","초4","초5","초6","중1","중2","중3","고1"];
+const ROUTES=["이벤트·후기 보상","지인 추천","기존 고객 혜택","기타"];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ph=p=>p.img?`<img src="img/${p.k}.jpg" alt="${p.n} 포스터" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:""}>`:`<div class="ph0">${p.n}</div>`;
+const priceHtml=p=>`<span class="hint">정가</span><b>${p.price||"추후 안내"}</b>`;
+let filter="all",cur=null;
+
+function render(){
+  const groups=["오프라인","온라인"].filter(m=>filter==="all"||filter===m);
+  $("list").innerHTML=groups.map(m=>{
+    const ps=P.filter(p=>p.m===m).sort((a,b)=>isLocked(a)-isLocked(b));
+    return `<section class="sec"><h2>${m} 프로그램 <small>${ps.length}개</small></h2><div class="grid">${ps.map(p=>`
+<button class="pc${isLocked(p)?" locked":""}" type="button" data-k="${p.k}"><div class="ph">${ph(p)}${isLocked(p)?`<div class="lock">${LOCK}<span>신청 마감</span></div>`:""}</div><div class="bd">
+<span class="tag ${p.m==="오프라인"?"off":""}">${p.m}</span><h3>${p.n}</h3>${p.card?`<p class="rec">${p.card[0]}</p><p class="q">${p.card[1]}</p><p class="who">${p.card[2]}</p>`:`<p class="who">${p.who} · ${p.how}</p>`}
+<div class="pr">${priceHtml(p)}</div></div></button>`).join("")}</div></section>`}).join("");
+}
+function view(v){
+  ["detail","form","done"].forEach(x=>$("v-"+x).hidden=x!==v);
+  $("back").hidden=v!=="form";
+  $("dlg").scrollTop=0;
+}
+function open(k,toForm){
+  cur=P.find(p=>p.k===k); if(!cur) return;
+  $("dtitle").textContent=cur.n;
+  $("detail").innerHTML=`<div class="hero">${cur.img?`<img src="img/${cur.k}.jpg" alt="${cur.n} 포스터"${cur.pos?` style="object-position:${cur.pos}"`:""}>`:`<div class="ph" style="border-radius:14px;aspect-ratio:3/4;position:relative;overflow:hidden">${ph(cur)}</div>`}
+<div><span class="tag ${cur.m==="오프라인"?"off":""}">${cur.m}</span><h2>${cur.n}</h2><p class="hook">${cur.hook}</p>
+<dl><dt>대상</dt><dd>${cur.who}</dd><dt>방식</dt><dd>${cur.how}</dd><dt>일정</dt><dd>${cur.when}</dd></dl>
+<div class="pbox">${priceHtml(cur)}</div></div></div>
+<div class="dt">${cur.way?`<div><h4>이렇게 운영해요</h4>${cur.way}</div>`:""}${cur.flow?`<div><h4>수업 흐름</h4>${cur.flow}</div>`:""}${cur.gift?`<div><h4>함께 드려요</h4>${cur.gift}</div>`:""}</div>`;
+  $("fh").innerHTML=`<span class="hint">신청 프로그램</span><b>${cur.n}</b><span class="hint">${cur.m} · ${cur.who} · 정가 ${cur.price||"추후 안내"}</span>`;
+  $("whenHint").textContent="운영 일정: "+cur.when;
+  const sl=cur.slots||[]; $("slotWrap").hidden=!sl.length;
+  $("when").value=""; $("when").min=ymd(new Date()); drawSlots();
+  $("err").textContent="";
+  $("buy").hidden=!cur.buy; if(cur.buy) $("buy").href=cur.buy;
+  const lk=isLocked(cur);
+  $("go").disabled=lk; $("go").innerHTML=lk?"지금은 신청할 수 없어요":"무료 신청하기";
+  view(toForm&&!lk?"form":"detail");
+  if(!$("dlg").open) $("dlg").showModal();
+  try{history.replaceState(null,"","#"+k)}catch(e){}
+}
+function closeDlg(){ $("dlg").close(); }
+
+$("c_grade").innerHTML+=GRADES.map(g=>`<option>${g}</option>`).join("");
+$("routes").innerHTML=ROUTES.map((r,i)=>`<label><input type="radio" name="route" id="route${i}" value="${r}">${r}</label>`).join("");
+
+document.querySelector(".tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  filter=b.dataset.f;
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+});
+$("list").addEventListener("click",e=>{const c=e.target.closest(".pc"); if(c) open(c.dataset.k)});
+$("go").addEventListener("click",()=>{if(!isLocked(cur)) view("form")});
+$("back").addEventListener("click",()=>view("detail"));
+$("close").addEventListener("click",closeDlg);
+$("more").addEventListener("click",closeDlg);
+$("dlg").addEventListener("close",()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}});
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg")) closeDlg()});
+
+$("when").addEventListener("change",drawSlots);
+$("g_phone").addEventListener("input",e=>{
+  const d=e.target.value.replace(/\D/g,"").slice(0,11);
+  e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4);
+});
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target,route=f.querySelector("input[name=route]:checked");
+  const need=[["g_name","보호자 이름"],["g_phone","보호자 전화번호"],["c_name","아이 이름"],["c_grade","아이 학년"],["when","희망 날짜"]];
+  const miss=need.find(([id])=>!$(id).value.trim());
+  let msg=miss?miss[1]+"을(를) 입력해 주세요.":"";
+  if(!msg) msg=dayOk(cur,$("when").value);
+  if(!msg&&$("g_phone").value.replace(/\D/g,"").length<10) msg="전화번호를 다시 확인해 주세요.";
+  const slot=f.querySelector("input[name=slot]:checked");
+  if(!msg&&cur.slots&&!slot) msg="희망 회차를 골라 주세요.";
+  if(!msg&&!route) msg="무료 신청 경로를 골라 주세요.";
+  if(!msg&&!$("agree").checked) msg="개인정보 수집·이용에 동의해 주세요.";
+  if(msg){$("err").textContent=msg; if(miss) $(miss[0]).focus(); return;}
+  $("err").textContent="";
+  const data={program:cur.n,type:cur.m,price:cur.price||"추후 안내",guardian:$("g_name").value.trim(),phone:$("g_phone").value.trim(),child:$("c_name").value.trim(),grade:$("c_grade").value,when:(()=>{const d=pd($("when").value);return `${d.getMonth()+1}월 ${d.getDate()}일(${WD[d.getDay()]})`})()+(slot?" · "+slot.value:""),route:route.value,route_note:$("route_note").value.trim(),memo:$("memo").value.trim(),page:location.href};
+  const btn=$("send"); btn.disabled=true; btn.textContent="접수 중…";
+  let preview=!ENDPOINT;
+  try{
+    if(ENDPOINT) await fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)});
+  }catch(err){
+    if(!/netlify\.app$|skywaylab/.test(location.hostname)) preview=true; else {
+    $("err").textContent="접수 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.";
+    btn.disabled=false; btn.textContent="무료 신청 완료하기"; return; }
+  }
+  btn.disabled=false; btn.textContent="무료 신청 완료하기";
+  $("sum").innerHTML=[["프로그램",data.program],["아이",data.child+" ("+data.grade+")"],["희망 일정",data.when],["연락처",data.phone]].map(([a,b])=>`<div><span class="hint">${a}</span> ${esc(b)}</div>`).join("");
+  $("prevNote").hidden=!preview;
+  f.reset(); view("done");
+});
+
+render();
+const start=new URLSearchParams(location.search).get("p")||location.hash.slice(1);
+if(start) open(start);
+addEventListener("hashchange",()=>{const k=location.hash.slice(1); if(k&&(!cur||cur.k!==k||!$("dlg").open)) open(k)});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
