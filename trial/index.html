@@ -45,6 +45,7 @@ hr{border:0;border-top:1.5px solid var(--line);margin:26px 0}
 .go,.ln{display:flex;width:100%;min-height:58px;align-items:center;justify-content:center;border-radius:15px;font-weight:700;font-size:18px;cursor:pointer;text-decoration:none;border:0;background:var(--ink);color:#fff;margin-top:14px}
 .go[disabled]{opacity:.5}.ln{background:#fff;color:var(--ink);border:1.5px solid #c9cad2;min-height:52px;font-size:16px}
 .kk{background:#fee500;color:#191600;border:0}
+.ft{text-align:center;color:var(--sub);font-size:14.5px;margin-top:24px}
 .err{color:var(--red);font-weight:700;min-height:26px;margin-top:14px;text-align:center}
 .done{text-align:center;padding:46px 22px}.done svg{width:60px}.done h2{font-size:23px;margin:12px 0 8px}
 .pv{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:9px 14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;font-size:14px}.pv button{border:1px solid #777;background:none;border-radius:9px;min-height:36px;padding:0 12px;font-weight:700;cursor:pointer}.pv [aria-pressed=true]{background:#fff;color:var(--ink)}
@@ -55,7 +56,7 @@ hr{border:0;border-top:1.5px solid var(--line);margin:26px 0}
 <div class="pv" id="pv" hidden></div>
 <div class="w"><div class="bar"><div class="co"><img src="img/logo.png" alt="스카이웨이랩"><i aria-hidden="true">×</i><img class="fp" src="img/firfin.png" alt="퍼핀"></div><span id="kind">무료 체험단</span></div>
 <main id="main"><noscript>이 페이지는 자바스크립트를 켜야 볼 수 있어요.</noscript></main>
-<a class="ln kk" href="https://pf.kakao.com/_FxoxfCn" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a></div>
+<a class="ln kk" href="https://pf.kakao.com/_FxoxfCn" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a><p class="ft" id="ft" hidden></p></div>
 <script>
 {
 /* 링크 형식  ?T01.analyst.2701031430.e261230   (체험단번호.프로그램.회차들.e마감일)
@@ -65,10 +66,11 @@ const PREVIEW="T01.analyst.2701031430.e261230";
 const ENDPOINT="https://script.google.com/macros/s/AKfycbx87fJkt2hqFacW3flQXSFU7THY8nUBYnUlsEYPoxTlNvV9mqlal0bKmSyUBh0CHIZUjw/exec";
 const PM={
  analyst:{n:"주니어 애널리스트 캠프",br:"주니어<br>애널리스트 캠프",bg:"#e3d7fb",place:"매일경제신문 별관",near:"충무로역 인근",g:["초3","초4","초5","초6"],min:150,buy:"https://mall.lemontree.ai/XZxwOD1xiIvVp9Ei5gXtD",
-  sum:"경제 기초를 게임으로 재미있게 배우는 초등 맞춤형 경제 금융 수업",
-  intro:"아이들 용돈 카드 전문 금융사 퍼핀이 기획했어요. 투자를 배우고, 뉴스에 관심을 가져야 하는 이유와 내 의견을 말하는 방법까지 하루에 경험해요.",
-  les:["용돈, 어떻게 관리해야 할까?","저축과 투자, 왜 함께 해야 할까?","뉴스, 왜 봐야 할까?","투자의 5대 원칙","실전! 모의 투자 게임"],
-  plus:"아이들이 수업하는 동안 <b>학부모를 위한 자녀 경제 교육법 강의</b>도 무료로 진행돼요."},
+  sum:"조기 경제 교육 받은 아이, 향후 20년의 삶이 달라집니다.",
+  intro:"수업은 총 3교시로 진행되며, 아이들이 투자에 대해 배우고 뉴스와 시사에 관심을 가져야 하는 이유, 내 주장을 효과적으로 밝히는 방법 등을 배워보는 고품격 경제 수업입니다.",
+  unit:"교시",les:["투자 기초 수업과 모의 주식 투자 게임","신문 스크랩과 나의 의견 정리하기 연습","학부모 초청 발표 대회"],
+  plus:"아이들이 수업하는 동안, 학부모를 위한 자녀 경제 교육법 클래스 <b>[내 아이가 나보다 더 나은 삶을 살게 하는 방법]</b> 강의를 무료로 들으실 수 있습니다.",
+  foot:"이 프로그램은 아이 용돈 카드 전문 금융사 퍼핀과 스카이웨이랩이 함께합니다."},
  economy:{n:"경제 마스터 챌린지",br:"경제 마스터<br>챌린지",bg:"#e6eefb",place:"글로벌지식협력단지",near:"고려대역 인근",g:["초3","초4","초5","초6"],min:120,buy:"https://smartstore.naver.com/skywaylab/products/13623637706",
   sum:"초등 사회 교과서 속 경제 개념을 전시관 투어와 게임으로",intro:"대한민국 경제가 걸어온 길을 따라가며 교과서 속 경제 원리를 배우고, 모의 투자 게임으로 직접 체험해요.",
   les:["경제 이론 마스터 투어","미래 경제 투어","실전 모의 투자 게임"],plus:""},
@@ -122,7 +124,7 @@ function apply(){
   $("kind").textContent="무료 체험 신청";document.title=pm.n+" 무료 체험단 신청";
   const one=S.length===1,closed=end&&new Date()>end&&!prev;
   const top=hero("무료 체험단 신청서",[["수업 일정",one?dstr(S[0].d):S.map(s=>s.t).join("<br>"),one?S[0].h:""],["수업 장소",pm.place,pm.near],["참가비","무료"],["대상",pm.g[0].replace("초","초등 ").replace("중","중등 ")+"~"+pm.g[pm.g.length-1].replace("초","").replace("중","중등 ")+"학년",end?dstr(end)+" 신청 마감":""]])
-  +`<section class="c"><h2>${pm.sum}</h2><p class="d">${pm.intro}</p><ul class="les">${pm.les.map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join("")}</ul>${pm.plus?`<p class="note">${pm.plus}</p>`:""}${buyB()}
+  +`<section class="c"><h2>${pm.sum}</h2><p class="d">${pm.intro}</p><ul class="les">${pm.les.map((x,i)=>`<li><b>${i+1}${pm.unit||""}</b>${x}</li>`).join("")}</ul>${pm.plus?`<p class="note">${pm.plus}</p>`:""}${buyB()}
 <h3>체험단 참여 절차</h3><ol class="flow">${["신청서 작성·제출","선정되신 분께 확정 문자 발송","문자 속 링크로 참석 여부 회신","캠프 참여","7일 안에 후기 남기기"].map((x,i)=>`<li><i>${i+1}</i>${x}</li>`).join("")}</ol></section>`;
   if(closed){$("main").innerHTML=top+'<section class="c done"><h2>모집이 마감됐어요</h2><p>관심 가져 주셔서 감사해요. 다음 체험단 소식은 카카오톡 채널에서 확인해 주세요.</p></section>';return}
   $("main").innerHTML=top+`<form id="f" novalidate>
@@ -159,6 +161,7 @@ ${lab(2,"올린 후기 알려주기")}<form id="f" novalidate><section class="c"
 function draw(s){
   read(s);
   if(!pm||!id||!S.length){$("main").innerHTML='<section class="c done"><h2>링크를 다시 확인해 주세요</h2><p>문자로 받은 주소를 끝까지 눌러 들어와 주세요. 계속 안 되면 카카오톡 채널로 문의해 주세요.</p></section>';return}
+  $("ft").textContent=pm.foot||"";$("ft").hidden=!pm.foot;
   ({ap:apply,ok:confirmV,rv:review})[mode]();
   if(prev){$("pv").hidden=false;$("pv").innerHTML='<span>미리보기</span>'+[["","신청"],["ok.","참석 확인"],["rv.","후기 제출"]].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${(k||"ap.")===mode+"."}">${t}</button>`).join("");$("pv").querySelectorAll("button").forEach(b=>b.onclick=()=>{draw(b.dataset.k+PREVIEW);scrollTo(0,0)})}
 }
