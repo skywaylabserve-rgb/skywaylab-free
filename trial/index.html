@@ -30,6 +30,7 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .les li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:11px 14px;margin-top:8px;font-weight:600}
 .les b{background:var(--lil);color:var(--pur);border-radius:7px;padding:2px 9px;font-size:14px}
 .note{background:var(--lil);border-radius:14px;padding:14px 16px;margin-top:14px}
+.warn{background:#fff3ea;border:1.5px solid #f3cda9;color:#8a3d0c;border-radius:14px;padding:14px 16px;margin-top:14px}
 .flow li{display:flex;gap:12px;align-items:center;font-weight:600;padding:6px 0}.flow i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
 .lab{display:flex;align-items:center;gap:9px;color:var(--sub);font-weight:700;font-size:15px;margin:26px 4px 10px}.lab i{font-style:normal;width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
 .f{display:block;font-weight:600;margin-top:18px}.f u{text-decoration:none;color:var(--red)}
@@ -132,10 +133,11 @@ ${one?"":`<p class="f">참석할 수 있는 회차 <u>*</u></p><p class="d">모�
 ${lab(2,"보호자 동의")}<section class="c"><h2>개인정보 수집·이용 동의</h2>
 <ul class="box"><li><b>수집 항목</b>보호자 이름·연락처, 아이 이름·학년, 각 동의 여부</li><li><b>이용 목적</b>체험단 신청 접수, 선정과 참여 안내, 동의 기록 관리</li><li><b>보유 기간</b>체험 종료 후 1년 이내 파기 (법령상 보존 의무가 있는 경우 제외)</li></ul>${C("a1",'개인정보 수집·이용에 동의합니다 <u style="color:var(--red);text-decoration:none">*</u>')}
 <hr><h2>사진·영상 촬영 및 초상권 활용 동의</h2>
-<div class="box"><ul><li><b>활용 내용</b>수업 중 촬영한 활동 사진과 짧은 영상 일부</li><li><b>활용 목적</b>캠프 활동 소개 및 홍보</li><li><b>게시 매체</b>퍼핀·스카이웨이랩 공식 인스타그램 및 블로그</li></ul><p>수업 분위기를 소개하는 용도로, 아이 얼굴이 화면에 작게 보일 수 있어요. 아이를 크게 부각하는 촬영은 하지 않습니다.</p></div>${C("a3",'자녀 사진·영상 촬영 및 초상권 활용에 동의합니다 <u style="color:var(--red);text-decoration:none">*</u>')}
+<div class="box"><ul><li><b>활용 내용</b>수업 중 촬영한 활동 사진과 짧은 영상 일부</li><li><b>활용 목적</b>캠프 활동 소개 및 홍보</li><li><b>게시 매체</b>퍼핀·스카이웨이랩 공식 인스타그램 및 블로그, 인플루언서 홍보 릴스 포함</li></ul><p>수업 분위기를 소개하는 용도로, 아이 얼굴이 화면에 작게 보일 수 있어요. 아이를 크게 부각하는 촬영은 하지 않습니다.</p></div>${C("a3",'자녀 사진·영상 촬영 및 초상권 활용에 동의합니다 <u style="color:var(--red);text-decoration:none">*</u>')}
 <hr>${C("a4","(선택) 광고성 정보 문자 수신에 동의합니다","다음 체험단과 할인 소식을 문자로 보내드려요. 언제든 거부할 수 있어요.")}</section>
 ${lab(3,"후기 작성 조건 확인")}<section class="c"><h2>후기 작성 조건</h2><p class="d">무료 체험은 후기 작성을 조건으로 제공돼요. 아래 내용을 꼭 확인해주세요.</p>
-<dl class="tb"><div><dt>작성 기한</dt><dd>체험일로부터 7일 이내${due()}</dd></div><div><dt>작성 위치</dt><dd>본인 블로그 또는 인스타그램 1곳 <span>(평소 활동이 없어도 괜찮아요)</span></dd></div><div><dt>필수 조건</dt><dd>사진 3장 이상, 글자수 100자 이상</dd></div><div><dt>꼭 넣을 문구</dt><dd><span>글 맨 앞에 무료로 제공받았다는 문구를 넣어 주세요. 문구는 체험 후 문자로 보내드려요.</span></dd></div></dl>
+<dl class="tb"><div><dt>작성 기한</dt><dd>체험일로부터 7일 이내${due()}</dd></div><div><dt>작성 위치</dt><dd>본인 블로그 또는 인스타그램 1곳 <span>(평소 활동이 없어도 괜찮아요)</span></dd></div><div><dt>필수 조건</dt><dd>사진 3장 이상, 글자수 100자 이상</dd></div></dl>
+<p class="warn">후기 미작성 시 <b>프로그램 이용료가 청구될 수 있으며 90일 이상 게시 필수</b>입니다.</p>
 ${C("a2",'체험일로부터 7일 이내에 위 조건에 맞춰 후기를 작성하는 것에 동의합니다 <u style="color:var(--red);text-decoration:none">*</u>')}</section>
 ${foot("무료 체험단 신청하기")}</form>`;
   wire(m=>!val("gn")?["gn","보호자 이름을 적어 주세요."]:m||(!val("gr")?["gr","아이 학년을 골라 주세요."]:!one&&!ck("ss").length?["ss0","참석할 수 있는 회차를 골라 주세요."]:!$("a1").checked?["a1","개인정보 수집·이용에 동의해 주세요."]:!$("a3").checked?["a3","사진·영상 촬영과 활용에 동의해 주세요."]:!$("a2").checked?["a2","후기 작성 조건에 동의해 주세요."]:null),
