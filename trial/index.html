@@ -27,8 +27,9 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .facts div{background:#fff;border-radius:14px;padding:12px 15px}.facts dt{color:var(--sub);font-size:14px}.facts dd{font-weight:700;line-height:1.45}.facts small{display:block;font-weight:500;color:var(--sub);font-size:14px}
 .c{background:#fff;border-radius:22px;padding:24px 22px;margin-bottom:14px}
 .c h2{font-size:19px;letter-spacing:-.01em;line-height:1.4}.c h3{font-size:17px;margin:26px 0 10px}.c .d{color:var(--sub);margin-top:6px}
-.les li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:11px 14px;margin-top:8px;font-weight:600}
-.les b{background:var(--lil);color:var(--pur);border-radius:7px;padding:2px 9px;font-size:14px}
+.les>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:11px 14px;margin-top:8px;font-weight:600}
+.les ul{margin-top:5px}.les ul li{position:relative;padding-left:13px;font-weight:400;font-size:15px;line-height:1.55;color:#4a4d57;margin-top:3px}.les ul li::before{content:"";position:absolute;left:1px;top:.65em;width:4px;height:4px;border-radius:50%;background:var(--pur)}
+.les b{align-self:start;margin-top:1px;background:var(--lil);color:var(--pur);border-radius:7px;padding:2px 9px;font-size:14px}
 .note{background:var(--lil);border-radius:14px;padding:14px 16px;margin-top:14px}
 .warn{background:#fff3ea;border:1.5px solid #f3cda9;color:#8a3d0c;border-radius:14px;padding:14px 16px;margin-top:14px}
 .flow li{display:flex;gap:12px;align-items:center;font-weight:600;padding:6px 0}.flow i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
@@ -68,7 +69,10 @@ const PM={
  analyst:{n:"주니어 애널리스트 캠프",br:"주니어<br>애널리스트 캠프",bg:"#e3d7fb",place:"매일경제신문 별관",near:"충무로역 인근",g:["초3","초4","초5","초6"],min:150,buy:"https://mall.lemontree.ai/XZxwOD1xiIvVp9Ei5gXtD",
   sum:"조기 경제 교육 받은 아이, 향후 20년의 삶이 달라집니다.",
   intro:"주니어 애널리스트 캠프는 아이들이 투자에 대해 배우고 뉴스와 시사에 관심을 가져야 하는 이유, 내 주장을 효과적으로 밝히는 방법 등을 배워보는 고품격 경제 수업입니다.",
-  unit:"교시",les:["투자 기초 수업과 모의 주식 투자 게임","신문 스크랩과 나의 의견 정리하기 연습","학부모 초청 발표 대회"],
+  unit:"교시",les:[
+   ["경제 기초 수업과 모의 주식 투자 게임","월급만으로는 집 사기 어려워진 시대! 돈 관리 어떻게 해야 할까?","모의 주식 투자 게임으로 재미있게 배우는 경제"],
+   ["신문 스크랩과 나의 의견 정리하기","초등 경제 뉴스 스크랩 실습","AI 시대, 시사에 관심을 가져야 하는 이유"],
+   ["학부모 초청 나의 투자의견 발표 대회"]],
   plus:"아이들이 수업하는 동안, 다른 층에서 학부모를 위한 자녀 경제 교육법 클래스 <b>[내 아이가 나보다 더 나은 삶을 살게 하는 방법]</b> 강의까지 무료로 들으실 수 있습니다.",
   foot:"이 프로그램은 아이 용돈 카드 전문 금융사 퍼핀과 스카이웨이랩이 함께합니다."},
  economy:{n:"경제 마스터 챌린지",br:"경제 마스터<br>챌린지",bg:"#e6eefb",place:"글로벌지식협력단지",near:"고려대역 인근",g:["초3","초4","초5","초6"],min:120,buy:"https://smartstore.naver.com/skywaylab/products/13623637706",
@@ -124,7 +128,7 @@ function apply(){
   $("kind").textContent="무료 체험 신청";document.title=pm.n+" 무료 체험단 신청";
   const one=S.length===1,closed=end&&new Date()>end&&!prev;
   const top=hero("무료 체험단 신청서",[["수업 일정",one?dstr(S[0].d):S.map(s=>s.t).join("<br>"),one?S[0].h:""],["수업 장소",pm.place,pm.near],["참가비","무료"],["대상",pm.g[0].replace("초","초등 ").replace("중","중등 ")+"~"+pm.g[pm.g.length-1].replace("초","").replace("중","중등 ")+"학년",end?dstr(end)+" 신청 마감":""]])
-  +`<section class="c"><h2>${pm.sum}</h2><p class="d">${pm.intro}</p><ul class="les">${pm.les.map((x,i)=>`<li><b>${i+1}${pm.unit||""}</b>${x}</li>`).join("")}</ul>${pm.plus?`<p class="note">${pm.plus}</p>`:""}${buyB()}
+  +`<section class="c"><h2>${pm.sum}</h2><p class="d">${pm.intro}</p><ul class="les">${pm.les.map((x,i)=>`<li><b>${i+1}${pm.unit||""}</b><div>${[].concat(x)[0]}${Array.isArray(x)&&x.length>1?`<ul>${x.slice(1).map(y=>`<li>${y}</li>`).join("")}</ul>`:""}</div></li>`).join("")}</ul>${pm.plus?`<p class="note">${pm.plus}</p>`:""}${buyB()}
 <h3>체험단 참여 절차</h3><ol class="flow">${["신청서 작성·제출","선정되신 분께 확정 문자 발송","문자 속 링크로 참석 여부 회신","캠프 참여","7일 안에 후기 남기기"].map((x,i)=>`<li><i>${i+1}</i>${x}</li>`).join("")}</ol></section>`;
   if(closed){$("main").innerHTML=top+'<section class="c done"><h2>모집이 마감됐어요</h2><p>관심 가져 주셔서 감사해요. 다음 체험단 소식은 카카오톡 채널에서 확인해 주세요.</p></section>';return}
   $("main").innerHTML=top+`<form id="f" novalidate>
