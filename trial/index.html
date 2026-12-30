@@ -132,10 +132,10 @@ const foot=t=>`<p class="err" id="err" role="alert"></p><button class="go" id="g
 function apply(){
   $("kind").textContent="무료 체험 신청";document.title=pm.n+" 무료 체험단 신청";
   const one=S.length===1,closed=(CLOSED.includes(id)||end&&new Date()>end)&&!prev;
-  const top=hero("무료 체험단 신청서",[["수업 일정",one?dstr(S[0].d):S.map(s=>s.t).join("<br>"),one?S[0].h:""],["수업 장소",pm.place,pm.near],["참가비","무료"],["대상",pm.g[0].replace("초","초등 ").replace("중","중등 ")+"~"+pm.g[pm.g.length-1].replace("초","").replace("중","중등 ")+"학년",end?dstr(end)+" 신청 마감":""]])
+  const top=(closed?'<section class="c done"><h2>모집이 마감됐어요</h2><p>많은 관심 감사해요. 신청이 많아 모집을 마쳤어요.<br>다음 체험단 소식은 카카오톡 채널에서 확인해 주세요.</p></section>':"")+hero(closed?"모집 마감":"무료 체험단 신청서",[["수업 일정",one?dstr(S[0].d):S.map(s=>s.t).join("<br>"),one?S[0].h:""],["수업 장소",pm.place,pm.near],["참가비","무료"],["대상",pm.g[0].replace("초","초등 ").replace("중","중등 ")+"~"+pm.g[pm.g.length-1].replace("초","").replace("중","중등 ")+"학년",end?dstr(end)+" 신청 마감":""]])
   +`<section class="c"><h2>${pm.sum}</h2><p class="d">${pm.intro}</p><ul class="les">${pm.les.map((x,i)=>`<li><b>${i+1}${pm.unit||""}</b><div>${[].concat(x)[0]}${Array.isArray(x)&&x.length>1?`<ul>${x.slice(1).map(y=>`<li>${y}</li>`).join("")}</ul>`:""}</div></li>`).join("")}</ul>${pm.plus?`<p class="note">${pm.plus}</p>`:""}${buyB()}
 <h3>체험단 참여 절차</h3><ol class="flow">${["신청서 작성·제출","선정되신 분께 확정 문자 발송","문자 속 링크로 참석 여부 회신","캠프 참여","7일 안에 후기 남기기"].map((x,i)=>`<li><i>${i+1}</i>${x}</li>`).join("")}</ol></section>`;
-  if(closed){$("main").innerHTML=top+'<section class="c done"><h2>모집이 마감됐어요</h2><p>관심 가져 주셔서 감사해요. 다음 체험단 소식은 카카오톡 채널에서 확인해 주세요.</p></section>';return}
+  if(closed){$("main").innerHTML=top;return}
   $("main").innerHTML=top+`<form id="f" novalidate>
 ${lab(1,"신청 정보")}<section class="c"><h2>보호자와 참여 아이 정보</h2><p class="d">체험 안내 연락은 보호자 연락처로 드려요.</p>
 ${F("gn","보호자 이름",'<input type="text" id="gn" autocomplete="name" placeholder="예) 김민지">')}${phoneF()}
