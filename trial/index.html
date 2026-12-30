@@ -69,8 +69,8 @@ const SHORT={analyst:"T01.analyst.2701031430.e261230"};
 const PREVIEW="T01.analyst.2701031430.e261230";
 /* 마감일 전에 미리 닫은 체험단 번호. 다시 열려면 여기서 번호를 지운다 (참석 확인·후기 화면은 계속 열림) */
 const CLOSED=["T01"];
-/* 참석 회신 기한. 지나면 /analyst/ok 는 "기한이 지났어요" 화면만 뜬다. 추가 선정자용 /analyst/ok2 는 기한 없이 열림 */
-const OKEND={T01:"2026-12-30T18:00:00+09:00"};
+/* 참석 회신 기한. 지나면 /analyst/ok 는 "기한이 지났어요" 화면만 뜬다. 추가 선정자용 /analyst/ok2 는 OK2END 까지 */
+const OKEND={T01:"2026-12-30T18:00:00+09:00"},OK2END={T01:"2026-12-30T21:00:00+09:00"};
 const ENDPOINT="https://script.google.com/macros/s/AKfycbx87fJkt2hqFacW3flQXSFU7THY8nUBYnUlsEYPoxTlNvV9mqlal0bKmSyUBh0CHIZUjw/exec";
 const PM={
  analyst:{n:"주니어 애널리스트 캠프",br:"주니어<br>애널리스트 캠프",bg:"#e3d7fb",place:"매일경제신문 별관",near:"충무로역 인근",g:["초3","초4","초5","초6"],min:150,buy:"https://mall.lemontree.ai/XZxwOD1xiIvVp9Ei5gXtD",
@@ -164,7 +164,7 @@ function confirmV(){
 <div class="two" style="margin-top:8px"><label class="ck"><input type="radio" name="yn" id="yn0" value="참석"><span>참석할게요</span></label><label class="ck"><input type="radio" name="yn" value="불참"><span>어려워요</span></label></div><p class="note">참석이 어려우시면 꼭 알려 주세요. 기다리는 다른 아이에게 자리를 드릴 수 있어요.</p></section>${foot("보내기")}</form>`;
   wire(m=>m||(!ck("yn").length?["yn0","참석 여부를 골라 주세요."]:null),async()=>{if(okLate())return lateV();const y=ck("yn")[0];if(y==="참석"&&await isFull())return fullV();await send("체험단 참석확인",{route:y});done(y==="참석"?"참석 확인됐어요":"알려 주셔서 감사해요",y==="참석"?"수업 날 만나요. 시작 10분 전까지 와 주세요.":"다음 체험단에서 만나요.")});
 }
-const okLate=()=>!prev&&seg[1]!=="ok2"&&OKEND[id]&&new Date()>=new Date(OKEND[id]);
+const okLate=()=>{const e=(seg[1]==="ok2"?OK2END:OKEND)[id];return !prev&&e&&new Date()>=new Date(e)};
 function lateV(){
   $("kind").textContent="참석 확인";document.title="참석 회신 마감";
   $("main").innerHTML=`<section class="c done" tabindex="-1" id="dn"><h2>회신 기한이 지났어요</h2><p>참석 회신이 마감되어 지금은 참여하실 수 없어요.<br>다음 체험단에서 만나요.</p></section><section class="c"><p class="note">기한 안에 이미 참석으로 회신하신 분은 그대로 와 주시면 돼요. 못 오시게 됐다면 카카오톡 채널로 알려 주세요.</p></section>`;$("dn").focus();scrollTo(0,0);
