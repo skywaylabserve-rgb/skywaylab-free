@@ -67,6 +67,8 @@ hr{border:0;border-top:1.5px solid var(--line);margin:26px 0}
 /* 짧은 주소: /analyst (신청) · /analyst/ok (참석 확인) · /analyst/review (후기). 새 주소를 만들면 _redirects 에도 추가 */
 const SHORT={analyst:"T01.analyst.2701031430.e261230"};
 const PREVIEW="T01.analyst.2701031430.e261230";
+/* 마감일 전에 미리 닫은 체험단 번호. 다시 열려면 여기서 번호를 지운다 (참석 확인·후기 화면은 계속 열림) */
+const CLOSED=["T01"];
 const ENDPOINT="https://script.google.com/macros/s/AKfycbx87fJkt2hqFacW3flQXSFU7THY8nUBYnUlsEYPoxTlNvV9mqlal0bKmSyUBh0CHIZUjw/exec";
 const PM={
  analyst:{n:"주니어 애널리스트 캠프",br:"주니어<br>애널리스트 캠프",bg:"#e3d7fb",place:"매일경제신문 별관",near:"충무로역 인근",g:["초3","초4","초5","초6"],min:150,buy:"https://mall.lemontree.ai/XZxwOD1xiIvVp9Ei5gXtD",
@@ -129,7 +131,7 @@ const foot=t=>`<p class="err" id="err" role="alert"></p><button class="go" id="g
 
 function apply(){
   $("kind").textContent="무료 체험 신청";document.title=pm.n+" 무료 체험단 신청";
-  const one=S.length===1,closed=end&&new Date()>end&&!prev;
+  const one=S.length===1,closed=(CLOSED.includes(id)||end&&new Date()>end)&&!prev;
   const top=hero("무료 체험단 신청서",[["수업 일정",one?dstr(S[0].d):S.map(s=>s.t).join("<br>"),one?S[0].h:""],["수업 장소",pm.place,pm.near],["참가비","무료"],["대상",pm.g[0].replace("초","초등 ").replace("중","중등 ")+"~"+pm.g[pm.g.length-1].replace("초","").replace("중","중등 ")+"학년",end?dstr(end)+" 신청 마감":""]])
   +`<section class="c"><h2>${pm.sum}</h2><p class="d">${pm.intro}</p><ul class="les">${pm.les.map((x,i)=>`<li><b>${i+1}${pm.unit||""}</b><div>${[].concat(x)[0]}${Array.isArray(x)&&x.length>1?`<ul>${x.slice(1).map(y=>`<li>${y}</li>`).join("")}</ul>`:""}</div></li>`).join("")}</ul>${pm.plus?`<p class="note">${pm.plus}</p>`:""}${buyB()}
 <h3>체험단 참여 절차</h3><ol class="flow">${["신청서 작성·제출","선정되신 분께 확정 문자 발송","문자 속 링크로 참석 여부 회신","캠프 참여","7일 안에 후기 남기기"].map((x,i)=>`<li><i>${i+1}</i>${x}</li>`).join("")}</ol></section>`;
