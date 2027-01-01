@@ -88,10 +88,10 @@ const PM={
  mentor:{n:"서울대 자기주도 멘토링",br:"서울대<br>자기주도 멘토링",bg:"#e3ecf8",place:"서울대학교 관악캠퍼스",near:"",g:["초4","초5","초6","중1","중2","중3"],min:180,buy:"https://smartstore.naver.com/skywaylab/products/11424217977",
   sum:"현직 서울대 선배에게 스스로 계획하고 공부하는 법 배우기",intro:"서울대 선배와 마주 앉아 3시간. 아이가 내일부터 지킬 공부 계획표를 직접 만들어서 돌아가요.",
   les:["내 시간 점검하기","과목별 공부법","자기주도 계획표 완성"],plus:""},
- /* on:1 은 줌 수업, solo:1 은 퍼핀 로고를 숨김, ig 는 릴스를 올리는 인플루언서 계정 */
- reading:{n:"독서력 레벨업 챌린지",br:"독서력 레벨업<br>챌린지",bg:"#dfe8fb",place:"줌(Zoom) 온라인",near:"접속 링크는 문자로 안내",g:["초3","초4","초5","초6"],min:90,buy:"",on:1,solo:1,ig:"picturebook_curation_for_u",
-  sum:"함께 읽고, 내 생각을 말로 꺼내는 90분",intro:"명문대 대학생 멘토와 줌에서 만나 책을 읽고, 내 생각과 근거를 정리해 친구들과 이야기 나누는 독서 수업이에요.",
-  unit:"교시",les:[["읽고 이해하기","책을 함께 읽고, 퀴즈로 제대로 이해했는지 확인해요"],["생각하고 말하기","활동지에 내 생각과 근거를 적어요","한 명씩 발표하고 친구들과 토론해요"]],
+ /* on:1 은 줌 수업, co 는 퍼핀 대신 보여 줄 로고, ig 는 릴스를 올리는 인플루언서 계정 */
+ reading:{n:"독서력 레벨업 챌린지",br:"독서력 레벨업<br>챌린지",bg:"#dfe8fb",place:"줌(Zoom) 온라인",near:"접속 링크는 문자로 안내",g:["초3","초4","초5","초6"],min:90,buy:"",on:1,co:["img/dokdo.png","독도"],ig:"picturebook_curation_for_u",
+  sum:"AI 시대를 이끄는 힘, 결국 ‘읽는 힘’입니다.",intro:"AI를 잘 쓰는 것도, 한발 앞서 가는 것도 스스로 읽고 생각하는 힘에서 나와요. 독서력 레벨업 챌린지는 명문대 멘토와 함께 책을 읽고, 내 생각을 정리해 말해 보는 90분 줌 수업입니다.",
+  unit:"교시",les:[["읽고 이해하기","멘토와 함께 책을 읽어요","퀴즈로 내용을 제대로 이해했는지 확인해요"],["생각하고 말하기","활동지에 내 생각과 근거를 적어요","한 명씩 발표하고 친구들과 토론해요"],["체험이 끝나면","정규 과정은 회당 90분씩 4회, 초3~4와 초5~6으로 나누어 진행해요"]],
   plus:"집에서 참여하는 줌 수업이에요. 카메라와 마이크가 되는 컴퓨터나 태블릿을 준비해 주세요."},
  aimath:{n:"AI 수학 캠프",br:"AI 수학 캠프",bg:"#e9effa",place:"선정 문자로 안내",near:"",g:["초1","초2","초3","초4","초5","초6"],min:180,buy:"",
   sum:"교구로 원리를 찾고 직접 설명하는 초등 사고력 수학",intro:"교구를 직접 움직여 보고, 왜 그 답이 나오는지 그림과 말로 설명해요.",
@@ -144,7 +144,7 @@ function apply(){
   $("kind").textContent="무료 체험 신청";document.title=pm.n+" 무료 체험단 신청";
   const one=S.length===1,closed=(CLOSED.includes(id)||end&&new Date()>end)&&!prev;
   const top=(closed?'<section class="c done"><h2>모집이 마감됐어요</h2><p>많은 관심 감사해요. 신청이 많아 모집을 마쳤어요.<br>다음 체험단 소식은 카카오톡 채널에서 확인해 주세요.</p></section>':"")+hero(closed?"모집 마감":"무료 체험단 신청서",[["수업 일정",one?dstr(S[0].d):S.map(s=>`${dstr(s.d)}<small>${s.h}</small>`).join(""),one?S[0].h:"둘 중 한 번 참여"],[pm.on?"수업 방식":"수업 장소",pm.place,pm.near],["참가비","무료"],["대상",pm.g[0].replace("초","초등 ").replace("중","중등 ")+"~"+pm.g[pm.g.length-1].replace("초","").replace("중","중등 ")+"학년",end?dstr(end)+" 신청 마감":""]])
-  +`<section class="c"><h2>${pm.sum}</h2><p class="d">${pm.intro}</p><ul class="les">${pm.les.map((x,i)=>`<li><b>${i+1}${pm.unit||""}</b><div>${[].concat(x)[0]}${Array.isArray(x)&&x.length>1?`<ul>${x.slice(1).map(y=>`<li>${y}</li>`).join("")}</ul>`:""}</div></li>`).join("")}</ul>${pm.plus?`<p class="note">${pm.plus}</p>`:""}${buyB()}
+  +`<section class="c"><h2>${pm.sum}</h2><p class="d">${pm.intro}</p><ul class="les">${pm.les.map((x,i)=>`<li><b>${pm.on&&i===pm.les.length-1?"정규":i+1+(pm.unit||"")}</b><div>${[].concat(x)[0]}${Array.isArray(x)&&x.length>1?`<ul>${x.slice(1).map(y=>`<li>${y}</li>`).join("")}</ul>`:""}</div></li>`).join("")}</ul>${pm.plus?`<p class="note">${pm.plus}</p>`:""}${buyB()}
 <h3>체험단 참여 절차</h3><ol class="flow">${["신청서 작성·제출","선정되신 분께 확정 문자 발송","문자 속 링크로 참석 여부 회신",pm.on?"줌 수업 참여":"캠프 참여","7일 안에 후기 남기기"].map((x,i)=>`<li><i>${i+1}</i>${x}</li>`).join("")}</ol></section>`;
   if(closed){$("main").innerHTML=top;return}
   $("main").innerHTML=top+`<form id="f" novalidate>
@@ -194,7 +194,7 @@ ${lab(2,"올린 후기 알려주기")}<form id="f" novalidate><section class="c"
 function draw(s){
   read(s);
   if(!pm||!id||!S.length){$("main").innerHTML='<section class="c done"><h2>링크를 다시 확인해 주세요</h2><p>문자로 받은 주소를 끝까지 눌러 들어와 주세요. 계속 안 되면 카카오톡 채널로 문의해 주세요.</p></section>';return}
-  document.querySelectorAll(".co i,.co .fp").forEach(e=>e.hidden=!!pm.solo);$("ft").textContent=pm.foot||"";$("ft").hidden=!pm.foot;
+  if(pm.co){const e=document.querySelector(".co .fp");e.src=pm.co[0];e.alt=pm.co[1];e.style.height="34px"}$("ft").textContent=pm.foot||"";$("ft").hidden=!pm.foot;
   ({ap:apply,ok:confirmV,rv:review})[mode]();
   if(prev){$("pv").hidden=false;$("pv").innerHTML='<span>미리보기</span>'+[["","신청"],["ok.","참석 확인"],["rv.","후기 제출"]].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${(k||"ap.")===mode+"."}">${t}</button>`).join("");$("pv").querySelectorAll("button").forEach(b=>b.onclick=()=>{draw(b.dataset.k+PREVIEW);scrollTo(0,0)})}
 }
