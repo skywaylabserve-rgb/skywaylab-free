@@ -1,2 +1,4 @@
 /analyst    /trial/index.html  200
 /analyst/*  /trial/index.html  200
+/reading    /trial/reading.html  200
+/reading/*  /trial/reading.html  200

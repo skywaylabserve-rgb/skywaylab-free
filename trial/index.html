@@ -65,7 +65,7 @@ hr{border:0;border-top:1.5px solid var(--line);margin:26px 0}
    앞에 ok. 는 참석 확인, rv. 는 후기 제출 화면. 링크는 업무홈 '체험단' 메뉴가 만든다.
    수업 소개 문구는 아래 PM 에서 고친다. PREVIEW 는 클로드에서 볼 때만 쓰는 예시 링크. */
 /* 짧은 주소: /analyst (신청) · /analyst/ok (참석 확인) · /analyst/review (후기). 새 주소를 만들면 _redirects 에도 추가 */
-const SHORT={analyst:"T01.analyst.2701031430.e261230"};
+const SHORT={analyst:"T01.analyst.2701031430.e261230",reading:"T02.reading.2701112000.2701132000.e270107"};
 const PREVIEW="T01.analyst.2701031430.e261230";
 /* 마감일 전에 미리 닫은 체험단 번호. 다시 열려면 여기서 번호를 지운다 (참석 확인·후기 화면은 계속 열림) */
 const CLOSED=["T01"];
@@ -88,6 +88,11 @@ const PM={
  mentor:{n:"서울대 자기주도 멘토링",br:"서울대<br>자기주도 멘토링",bg:"#e3ecf8",place:"서울대학교 관악캠퍼스",near:"",g:["초4","초5","초6","중1","중2","중3"],min:180,buy:"https://smartstore.naver.com/skywaylab/products/11424217977",
   sum:"현직 서울대 선배에게 스스로 계획하고 공부하는 법 배우기",intro:"서울대 선배와 마주 앉아 3시간. 아이가 내일부터 지킬 공부 계획표를 직접 만들어서 돌아가요.",
   les:["내 시간 점검하기","과목별 공부법","자기주도 계획표 완성"],plus:""},
+ /* on:1 은 줌 수업, solo:1 은 퍼핀 로고를 숨김, ig 는 릴스를 올리는 인플루언서 계정 */
+ reading:{n:"독서력 레벨업 챌린지",br:"독서력 레벨업<br>챌린지",bg:"#dfe8fb",place:"줌(Zoom) 온라인",near:"접속 링크는 문자로 안내",g:["초3","초4","초5","초6"],min:90,buy:"",on:1,solo:1,ig:"picturebook_curation_for_u",
+  sum:"함께 읽고, 내 생각을 말로 꺼내는 90분",intro:"명문대 대학생 멘토와 줌에서 만나 책을 읽고, 내 생각과 근거를 정리해 친구들과 이야기 나누는 독서 수업이에요.",
+  unit:"교시",les:[["읽고 이해하기","책을 함께 읽고, 퀴즈로 제대로 이해했는지 확인해요"],["생각하고 말하기","활동지에 내 생각과 근거를 적어요","한 명씩 발표하고 친구들과 토론해요"]],
+  plus:"집에서 참여하는 줌 수업이에요. 카메라와 마이크가 되는 컴퓨터나 태블릿을 준비해 주세요."},
  aimath:{n:"AI 수학 캠프",br:"AI 수학 캠프",bg:"#e9effa",place:"선정 문자로 안내",near:"",g:["초1","초2","초3","초4","초5","초6"],min:180,buy:"",
   sum:"교구로 원리를 찾고 직접 설명하는 초등 사고력 수학",intro:"교구를 직접 움직여 보고, 왜 그 답이 나오는지 그림과 말로 설명해요.",
   les:["교구로 원리 찾기","학년별 소그룹 활동","직접 설명하기"],plus:""}
@@ -131,38 +136,42 @@ function wire(check,go){
 }
 const foot=t=>`<p class="err" id="err" role="alert"></p><button class="go" id="go">${t}</button>`;
 
+const zoomC=()=>`<hr><h2>줌 수업 화면 촬영 및 릴스 게시 동의</h2>
+<p class="d">이 체험단은 인스타그램 <b>@${pm.ig}</b> 와 함께 진행해요. 신청 전에 꼭 확인해 주세요.</p>
+<p class="warn">수업 화면 일부가 인스타그램 릴스에 올라갈 수 있고, <b>이때 아이 얼굴이 작게 보일 수 있어요.</b></p>
+<div class="box"><ul><li><b>촬영 내용</b>줌 수업 화면의 녹화·캡처 (아이 얼굴, 목소리, 화면에 표시된 이름이 담길 수 있음)</li><li><b>활용 목적</b>체험 수업 소개 및 프로그램 홍보</li><li><b>게시 매체</b>인스타그램 @${pm.ig} 릴스, 스카이웨이랩 공식 인스타그램 및 블로그</li><li><b>영상 전달</b>릴스 제작을 위해 수업 영상 일부를 @${pm.ig} 운영자에게 전달 (연락처는 전달하지 않음)</li><li><b>보유 기간</b>원본 영상은 체험 종료 후 1년 이내 파기. 게시물은 삭제를 요청하실 때까지 게시</li></ul><p>아이를 크게 부각하는 편집은 하지 않아요. 게시된 뒤에도 카카오톡 채널로 삭제를 요청하실 수 있어요. 동의하지 않으실 수 있지만, 이 경우 체험단 참여는 어려워요.</p></div>${C("a3",'자녀의 줌 수업 화면 촬영과 릴스 게시에 동의합니다 <u style="color:var(--red);text-decoration:none">*</u>',"만 14세 미만 아이의 법정대리인으로서 동의해요.")}`;
 function apply(){
   $("kind").textContent="무료 체험 신청";document.title=pm.n+" 무료 체험단 신청";
   const one=S.length===1,closed=(CLOSED.includes(id)||end&&new Date()>end)&&!prev;
-  const top=(closed?'<section class="c done"><h2>모집이 마감됐어요</h2><p>많은 관심 감사해요. 신청이 많아 모집을 마쳤어요.<br>다음 체험단 소식은 카카오톡 채널에서 확인해 주세요.</p></section>':"")+hero(closed?"모집 마감":"무료 체험단 신청서",[["수업 일정",one?dstr(S[0].d):S.map(s=>s.t).join("<br>"),one?S[0].h:""],["수업 장소",pm.place,pm.near],["참가비","무료"],["대상",pm.g[0].replace("초","초등 ").replace("중","중등 ")+"~"+pm.g[pm.g.length-1].replace("초","").replace("중","중등 ")+"학년",end?dstr(end)+" 신청 마감":""]])
+  const top=(closed?'<section class="c done"><h2>모집이 마감됐어요</h2><p>많은 관심 감사해요. 신청이 많아 모집을 마쳤어요.<br>다음 체험단 소식은 카카오톡 채널에서 확인해 주세요.</p></section>':"")+hero(closed?"모집 마감":"무료 체험단 신청서",[["수업 일정",one?dstr(S[0].d):S.map(s=>`${dstr(s.d)}<small>${s.h}</small>`).join(""),one?S[0].h:"둘 중 한 번 참여"],[pm.on?"수업 방식":"수업 장소",pm.place,pm.near],["참가비","무료"],["대상",pm.g[0].replace("초","초등 ").replace("중","중등 ")+"~"+pm.g[pm.g.length-1].replace("초","").replace("중","중등 ")+"학년",end?dstr(end)+" 신청 마감":""]])
   +`<section class="c"><h2>${pm.sum}</h2><p class="d">${pm.intro}</p><ul class="les">${pm.les.map((x,i)=>`<li><b>${i+1}${pm.unit||""}</b><div>${[].concat(x)[0]}${Array.isArray(x)&&x.length>1?`<ul>${x.slice(1).map(y=>`<li>${y}</li>`).join("")}</ul>`:""}</div></li>`).join("")}</ul>${pm.plus?`<p class="note">${pm.plus}</p>`:""}${buyB()}
-<h3>체험단 참여 절차</h3><ol class="flow">${["신청서 작성·제출","선정되신 분께 확정 문자 발송","문자 속 링크로 참석 여부 회신","캠프 참여","7일 안에 후기 남기기"].map((x,i)=>`<li><i>${i+1}</i>${x}</li>`).join("")}</ol></section>`;
+<h3>체험단 참여 절차</h3><ol class="flow">${["신청서 작성·제출","선정되신 분께 확정 문자 발송","문자 속 링크로 참석 여부 회신",pm.on?"줌 수업 참여":"캠프 참여","7일 안에 후기 남기기"].map((x,i)=>`<li><i>${i+1}</i>${x}</li>`).join("")}</ol></section>`;
   if(closed){$("main").innerHTML=top;return}
   $("main").innerHTML=top+`<form id="f" novalidate>
 ${lab(1,"신청 정보")}<section class="c"><h2>보호자와 참여 아이 정보</h2><p class="d">체험 안내 연락은 보호자 연락처로 드려요.</p>
 ${F("gn","보호자 이름",'<input type="text" id="gn" autocomplete="name" placeholder="예) 김민지">')}${phoneF()}
 <div class="two">${F("ch","아이 이름",childI)}${F("gr","학년",`<select id="gr"><option value="">선택해주세요</option>${pm.g.map(g=>`<option>${g}</option>`).join("")}</select>`)}</div>
-${one?"":`<p class="f">참석할 수 있는 회차 <u>*</u></p><p class="d">모두 골라 주시면 선정될 확률이 높아져요.</p>${S.map((s,i)=>`<label class="ck"><input type="checkbox" name="ss" id="ss${i}" value="${esc(s.t)}"><span>${s.t}</span></label>`).join("")}`}</section>
+${one?"":`<p class="f">참석할 수 있는 회차 <u>*</u></p><p class="d">참석할 수 있는 회차를 모두 골라 주세요. 선정되시면 그중 한 회차로 안내해 드려요.</p>${S.map((s,i)=>`<label class="ck"><input type="checkbox" name="ss" id="ss${i}" value="${esc(s.t)}"><span>${dstr(s.d)} ${s.h}</span></label>`).join("")}`}</section>
 ${lab(2,"보호자 동의")}<section class="c"><h2>개인정보 수집·이용 동의</h2>
 <ul class="box"><li><b>수집 항목</b>보호자 이름·연락처, 아이 이름·학년, 각 동의 여부</li><li><b>이용 목적</b>체험단 신청 접수, 선정과 참여 안내, 동의 기록 관리</li><li><b>보유 기간</b>체험 종료 후 1년 이내 파기 (법령상 보존 의무가 있는 경우 제외)</li></ul>${C("a1",'개인정보 수집·이용에 동의합니다 <u style="color:var(--red);text-decoration:none">*</u>')}
-<hr><h2>사진·영상 촬영 및 초상권 활용 동의</h2>
-<div class="box"><ul><li><b>활용 내용</b>수업 중 촬영한 활동 사진과 짧은 영상 일부</li><li><b>활용 목적</b>캠프 활동 소개 및 홍보</li><li><b>게시 매체</b>퍼핀·스카이웨이랩 공식 인스타그램 및 블로그, 인플루언서 홍보 릴스 포함</li></ul><p>수업 분위기를 소개하는 용도로, 아이 얼굴이 화면에 작게 보일 수 있어요. 아이를 크게 부각하는 촬영은 하지 않습니다.</p></div>${C("a3",'자녀 사진·영상 촬영 및 초상권 활용에 동의합니다 <u style="color:var(--red);text-decoration:none">*</u>')}
+${pm.on?zoomC():`<hr><h2>사진·영상 촬영 및 초상권 활용 동의</h2>
+<div class="box"><ul><li><b>활용 내용</b>수업 중 촬영한 활동 사진과 짧은 영상 일부</li><li><b>활용 목적</b>캠프 활동 소개 및 홍보</li><li><b>게시 매체</b>퍼핀·스카이웨이랩 공식 인스타그램 및 블로그, 인플루언서 홍보 릴스 포함</li></ul><p>수업 분위기를 소개하는 용도로, 아이 얼굴이 화면에 작게 보일 수 있어요. 아이를 크게 부각하는 촬영은 하지 않습니다.</p></div>${C("a3",'자녀 사진·영상 촬영 및 초상권 활용에 동의합니다 <u style="color:var(--red);text-decoration:none">*</u>')}`}
 <hr>${C("a4","(선택) 광고성 정보 문자 수신에 동의합니다","다음 체험단과 할인 소식을 문자로 보내드려요. 언제든 거부할 수 있어요.")}</section>
 ${lab(3,"후기 작성 조건 확인")}<section class="c"><h2>후기 작성 조건</h2><p class="d">무료 체험은 후기 작성을 조건으로 제공돼요. 아래 내용을 꼭 확인해주세요.</p>
-<dl class="tb"><div><dt>작성 기한</dt><dd>체험일로부터 7일 이내${due()}</dd></div><div><dt>작성 위치</dt><dd>본인 블로그 <span>(평소 블로그 활동이 없으셨어도 괜찮아요)</span></dd></div><div><dt>필수 조건</dt><dd>사진 3장 이상, 글자수 100자 이상</dd></div></dl>
+<dl class="tb"><div><dt>작성 기한</dt><dd>체험일로부터 7일 이내${due()}</dd></div><div><dt>작성 위치</dt><dd>본인 블로그 <span>(평소 블로그 활동이 없으셨어도 괜찮아요)</span></dd></div><div><dt>필수 조건</dt><dd>사진 3장 이상, 글자수 100자 이상</dd></div></dl>${pm.on?'<p class="note">줌 화면 사진을 올리실 때는 다른 아이의 얼굴과 이름이 보이지 않게 가려 주세요.</p>':""}
 <p class="warn">후기 미작성 시 <b>프로그램 이용료가 청구될 수 있으며 90일 이상 게시 필수</b>입니다.</p>
 ${C("a2",'체험일로부터 7일 이내에 위 조건에 맞춰 후기를 작성하는 것에 동의합니다 <u style="color:var(--red);text-decoration:none">*</u>')}</section>
 ${foot("무료 체험단 신청하기")}</form>`;
-  wire(m=>!val("gn")?["gn","보호자 이름을 적어 주세요."]:m||(!val("gr")?["gr","아이 학년을 골라 주세요."]:!one&&!ck("ss").length?["ss0","참석할 수 있는 회차를 골라 주세요."]:!$("a1").checked?["a1","개인정보 수집·이용에 동의해 주세요."]:!$("a3").checked?["a3","사진·영상 촬영과 활용에 동의해 주세요."]:!$("a2").checked?["a2","후기 작성 조건에 동의해 주세요."]:null),
-    async()=>{await send("체험단 신청",{guardian:val("gn"),grade:val("gr"),when:one?S[0].t:ck("ss").join(" / "),page:`사진 동의 · 광고문자 ${$("a4").checked?"동의":"미동의"}`});done("신청이 접수됐어요","선정되신 분께 적어 주신 번호로 문자를 보내드려요.<br>아직 참석이 확정된 것은 아니에요.")});
+  wire(m=>!val("gn")?["gn","보호자 이름을 적어 주세요."]:m||(!val("gr")?["gr","아이 학년을 골라 주세요."]:!one&&!ck("ss").length?["ss0","참석할 수 있는 회차를 골라 주세요."]:!$("a1").checked?["a1","개인정보 수집·이용에 동의해 주세요."]:!$("a3").checked?["a3",pm.on?"줌 수업 화면 촬영과 릴스 게시에 동의해 주세요.":"사진·영상 촬영과 활용에 동의해 주세요."]:!$("a2").checked?["a2","후기 작성 조건에 동의해 주세요."]:null),
+    async()=>{await send("체험단 신청",{guardian:val("gn"),grade:val("gr"),when:one?S[0].t:ck("ss").join(" / "),page:`${pm.on?"줌 촬영·릴스 게시 동의":"사진 동의"} · 광고문자 ${$("a4").checked?"동의":"미동의"}`});done("신청이 접수됐어요","선정되신 분께 적어 주신 번호로 문자를 보내드려요.<br>아직 참석이 확정된 것은 아니에요.")});
 }
 function confirmV(){
   if(okLate())return lateV();
   isFull().then(f=>f&&fullV());
   $("kind").textContent="참석 확인";document.title="체험단 참석 확인";
-  $("main").innerHTML=hero("체험단에 선정되셨어요",[["수업 일정",S.length===1?dstr(S[0].d):"안내 문자의 회차",S.length===1?S[0].h:""],["수업 장소",pm.place,pm.near]])+`<form id="f" novalidate><section class="c"><h2>참석 여부를 알려 주세요</h2><p class="d">신청할 때 적은 연락처와 아이 이름을 그대로 적어 주세요.</p>${phoneF()}${F("ch","아이 이름",childI)}
+  $("main").innerHTML=hero("체험단에 선정되셨어요",[["수업 일정",S.length===1?dstr(S[0].d):"안내 문자의 회차",S.length===1?S[0].h:""],[pm.on?"수업 방식":"수업 장소",pm.place,pm.near]])+`<form id="f" novalidate><section class="c"><h2>참석 여부를 알려 주세요</h2><p class="d">신청할 때 적은 연락처와 아이 이름을 그대로 적어 주세요.</p>${phoneF()}${F("ch","아이 이름",childI)}
 <div class="two" style="margin-top:8px"><label class="ck"><input type="radio" name="yn" id="yn0" value="참석"><span>참석할게요</span></label><label class="ck"><input type="radio" name="yn" value="불참"><span>어려워요</span></label></div><p class="note">참석이 어려우시면 꼭 알려 주세요. 기다리는 다른 아이에게 자리를 드릴 수 있어요.</p></section>${foot("보내기")}</form>`;
-  wire(m=>m||(!ck("yn").length?["yn0","참석 여부를 골라 주세요."]:null),async()=>{if(okLate())return lateV();const y=ck("yn")[0];if(y==="참석"&&await isFull())return fullV();await send("체험단 참석확인",{route:y});done(y==="참석"?"참석 확인됐어요":"알려 주셔서 감사해요",y==="참석"?"수업 날 만나요. 시작 10분 전까지 와 주세요.":"다음 체험단에서 만나요.")});
+  wire(m=>m||(!ck("yn").length?["yn0","참석 여부를 골라 주세요."]:null),async()=>{if(okLate())return lateV();const y=ck("yn")[0];if(y==="참석"&&await isFull())return fullV();await send("체험단 참석확인",{route:y});done(y==="참석"?"참석 확인됐어요":"알려 주셔서 감사해요",y==="참석"?pm.on?"줌 접속 링크는 수업 전에 문자로 보내드려요. 시작 10분 전에 들어와 주세요.":"수업 날 만나요. 시작 10분 전까지 와 주세요.":"다음 체험단에서 만나요.")});
 }
 const okLate=()=>{const e=(seg[1]==="ok2"?OK2END:OKEND)[id];return !prev&&e&&new Date()>=new Date(e)};
 function lateV(){
@@ -185,7 +194,7 @@ ${lab(2,"올린 후기 알려주기")}<form id="f" novalidate><section class="c"
 function draw(s){
   read(s);
   if(!pm||!id||!S.length){$("main").innerHTML='<section class="c done"><h2>링크를 다시 확인해 주세요</h2><p>문자로 받은 주소를 끝까지 눌러 들어와 주세요. 계속 안 되면 카카오톡 채널로 문의해 주세요.</p></section>';return}
-  $("ft").textContent=pm.foot||"";$("ft").hidden=!pm.foot;
+  document.querySelectorAll(".co i,.co .fp").forEach(e=>e.hidden=!!pm.solo);$("ft").textContent=pm.foot||"";$("ft").hidden=!pm.foot;
   ({ap:apply,ok:confirmV,rv:review})[mode]();
   if(prev){$("pv").hidden=false;$("pv").innerHTML='<span>미리보기</span>'+[["","신청"],["ok.","참석 확인"],["rv.","후기 제출"]].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${(k||"ap.")===mode+"."}">${t}</button>`).join("");$("pv").querySelectorAll("button").forEach(b=>b.onclick=()=>{draw(b.dataset.k+PREVIEW);scrollTo(0,0)})}
 }
